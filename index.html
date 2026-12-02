@@ -21,6 +21,8 @@
   .size-button, .pageplay { border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:12px;
     min-height:44px; font:600 15px system-ui,sans-serif; cursor:pointer; padding:0 13px; }
   .size-button.on { background:var(--hot); border-color:var(--markline); color:#1d6b52; }
+  a.size-button { display:inline-grid; place-items:center; text-decoration:none; }
+  a.size-button.linkbtn { background:var(--green); border-color:var(--green); color:#fff; font-weight:700; }
   .title { margin:0; font-size:clamp(23px,6vw,40px); font-weight:650; letter-spacing:-.01em;
     display:flex; flex-wrap:wrap; justify-content:center; gap:.1em; padding-bottom:14px;
     border-bottom:2px solid var(--line); }
@@ -164,6 +166,7 @@
 <body>
 <main id="top" class="wrap">
   <div class="topbar" aria-label="顯示設定">
+    <a class="size-button linkbtn" id="outlinelink" href="outline.html">📋 逐頁重點卡</a>
     <button class="size-button on" id="toggle-add" type="button">新增內容：顯示</button>
     <button class="size-button" id="smaller" type="button" aria-label="縮小字體">A−</button>
     <button class="size-button" id="larger" type="button" aria-label="放大字體">A+</button>
@@ -1124,6 +1127,10 @@ document.getElementById('savecopy').addEventListener('click', function () {
   } catch (e) { setStatus('另存失敗'); }
 });
 
+if (location.protocol === 'file:') {
+  var _ol = document.getElementById('outlinelink');
+  if (_ol) _ol.style.display = 'none';
+}
 paintSaved();
 renderLib();
 renderWords();
